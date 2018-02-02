@@ -140,7 +140,59 @@ The limitation of this program is that if there are two or more longest word wit
 
 **Problem - 3**
 
+This program takes integers as the input to list and finds the triplets that sum to zero. 
 
+The program first prompts the user to enter the size of list that is to be input, at least 3.
+```
+# Input the size of the number user want to enter
+    length = int(input('Enter the number of list you want as input: '))
+```
+If the user input number less that 3 the program gets terminated.
+```
+# Close the program if the input size of list is less than 3
+if length < 3:
+    print('The size of list must be greater than or equal to 3')
+    return
+```
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB1/screenshot/P3_2.JPG)
+It then takes the integer as input to list that forms the triplets.
+```
+# Create empty list
+n_list = []
+for i in range(1, length+1):
+    dummy = int(input('Enter number: '))
+    # Create the list by appending the number to the above created list
+    n_list.append(dummy)
+```
+For the sake of easiness unique list of element is prepared ie. no repetition and also ordered in ascending order.
+```
+# make the unique list of the above number = no repetition
+n_set = set(sorted(n_list))
+# Sort the list from lower to higher just for ease to the user
+number = sorted(n_set)
+```
+The function **triplet()** then finds all the possible combination of triplet from the list using simple rule of combination.
+```
+def triplet(n):
+    length = len(n)
+
+    # The three loop here iterates through every element of the list to make the possible triples
+    for i in range(0, length):
+        for j in range(i+1, length):
+            for k in range(j+1, length):
+                # Display all the possible triplets
+                # print(i+1,',',j+1,',',k+1)
+
+                # Sum the elements
+                t_sum = n[i] + n[j] + n[k]
+
+                # Check if the sum is zero
+                if t_sum == 0:
+                    # Display the triplets that sums to zero
+                    print('Triplets sum to zero found: [', n[i], ',', n[j], ',', n[k], ']')
+```
+The output is shown below:
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB1/screenshot/P3_1.JPG)
 
 **Problem - 4**
 
