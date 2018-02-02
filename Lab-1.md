@@ -138,7 +138,7 @@ print(' '.join(word for word in reverse_list))
 
 The limitation of this program is that if there are two or more longest word with same length, it takes the first occurred word as the longest word.
 
-![]()
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB1/screenshot/P2_2.JPG)
 
 **Problem - 3**
 
@@ -179,7 +179,8 @@ The function **triplet()** then finds all the possible combination of triplet fr
 def triplet(n):
     length = len(n)
 
-    # The three loop here iterates through every element of the list to make the possible triples
+    # The three loop here iterates through every element of the list to make the 
+    #possible triples
     for i in range(0, length):
         for j in range(i+1, length):
             for k in range(j+1, length):
