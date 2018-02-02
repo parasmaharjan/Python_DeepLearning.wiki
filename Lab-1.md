@@ -91,11 +91,13 @@ Here I have use the status flag `status = 1`, 1 being valid and 0 being invalid.
 
 ![Invalid Password](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB1/screenshot/P1_2.JPG)
 
+The final output is shown below:
+
 ![Valid Password](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB1/screenshot/P1_1.JPG)
 
 **Problem - 2**
 
-`str = input("Enter any string: ")` takes the input from the user. The method **task()** is called from **main()** that performs 3 task of finding the middle word, longest word in sentence and reverse all the word in sentence.
+`str = input("Enter any string: ")` takes the input from the user. The method **task()** is called from **main()** that performs task of finding the middle word, longest word in sentence and reverse all the word in sentence.
 
 First the input string is split into list of individual words
 ```
@@ -111,7 +113,7 @@ if residue > 0:
 else:
     print('[', list[int(length / 2) - 1], ',', list[int(length / 2)], ']')
 ```  
-Initially the **longest_word** is set to null. Then length of each word in the list is calculated and if the new length is greater than the previous length, assign the word as the longest word. And iterate this process until the end of list.
+Initially the **longest_word** is set to null. Then length of each word in the list is calculated and if the new length is greater than the previous length, the word then assigned as the longest word, and iterate this process until the end of list.
 ```
 # task 2
 longest_word = ''
@@ -155,6 +157,7 @@ if length < 3:
     return
 ```
 ![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB1/screenshot/P3_2.JPG)
+
 It then takes the integer as input to list that forms the triplets.
 ```
 # Create empty list
@@ -192,10 +195,52 @@ def triplet(n):
                     print('Triplets sum to zero found: [', n[i], ',', n[j], ',', n[k], ']')
 ```
 The output is shown below:
+
 ![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB1/screenshot/P3_1.JPG)
 
 **Problem - 4**
 
+The program assumes that the list of students in Python class and Web class is stored in file. 
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB1/screenshot/P4_2.JPG)
+
+The separate list of name of students in both the classes is prepared by reading the file. 
+```
+# Open file of students from Python class
+py_file = open('Python_Students.txt','r')
+py_students = []
+for line in py_file:
+    py_students.append(line.strip('\n'))
+#print(py_students)
+
+# Open file of students from Python class
+web_file = open('Web_Students.txt', 'r')
+web_students = []
+for line in web_file:
+    web_students.append(line.strip('\n'))
+#print(web_students)
+```
+In the method **classify()** the loop iterates through every student in Python class and check if the same student is also in Web class. If true separate list **both** is prepared for the students enrolled in both class else the student is listed in **py_only** or **web_only** list.
+```
+# This function classifies the students common in both class and students only in Python and only in Web class
+def classify(p,w):
+    both = []
+    py_only = []
+    web_only = []
+    for name in p:
+        if name in w:
+            #print('Both: ',name)
+            both.append(name)
+        else:
+            #print('Python: ', name)
+            py_only.append(name)
+    for name in w:
+        if name not in both:
+            web_only.append(name)
+```
+
+The output is shown below:
+
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB1/screenshot/P4_1.JPG)
 
 
 ### Reference
