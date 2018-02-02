@@ -192,8 +192,8 @@ def triplet(n):
 
                 # Check if the sum is zero
                 if t_sum == 0:
-                    # Display the triplets that sums to zero
-                    print('Triplets sum to zero found: [', n[i], ',', n[j], ',', n[k], ']')
+                   # Display the triplets that sums to zero
+                   print('Triplets sum to zero found: [',n[i],',',n[j],',',n[k],']')
 ```
 The output is shown below:
 
@@ -222,7 +222,8 @@ for line in web_file:
 ```
 In the method **classify()** the loop iterates through every student in Python class and check if the same student is also in Web class. If true separate list **both** is prepared for the students enrolled in both class else the student is listed in **py_only** or **web_only** list.
 ```
-# This function classifies the students common in both class and students only in Python and only in Web class
+# This function classifies the students common in both class and 
+#students only in Python and only in Web class
 def classify(p,w):
     both = []
     py_only = []
