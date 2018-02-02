@@ -87,16 +87,60 @@ def validate(un, pw):
     else:
         print("Password is invalid!")
 ```
-Here I have use the status flag `status = 1`, 1 being valid and 0 being invalid. First the **len()** calculates the length of the password is the pass word is less than 6 and greater than 16 the status bit is set to 0 `status = 0` and password is considered as invalid. Similarly, the password is checked for presence of at least one lowercase alphabet, one uppercase alphabet, one digit and one special character [!@$*]. If any criteria didn't meet the status flag is set to 0 and also displays the criteria that fails to meet.
+Here I have use the status flag `status = 1`, 1 being valid and 0 being invalid. First the **len()** calculates the length of the password. If the password is less than 6 and greater than 16 the status bit is set to 0 `status = 0` and password is considered as invalid. Similarly, the password is checked for presence of at least one lowercase alphabet, one uppercase alphabet, one digit and one special character [!@$*]. Also if the username and password are same, the password is invalid. If any criteria didn't meet the status flag is set to 0 and also displays the criteria that fails to meet.
 
- 
+![Invalid Password](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB1/screenshot/P1_2.JPG)
 
+![Valid Password](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB1/screenshot/P1_1.JPG)
 
 **Problem - 2**
 
+`str = input("Enter any string: ")` takes the input from the user. The method **task()** is called from **main()** that performs 3 task of finding the middle word, longest word in sentence and reverse all the word in sentence.
 
+First the input string is split into list of individual words
+```
+list = str.split()
+```
+Then the median of the list is calculated. Since the index of list starts from zero, the median value for list with odd length is given by (length/2)th item and that of even is given by (length/2)-1 and (length/2)th items. 
+```
+# task 1
+length = len(list)
+residue = len(list) % 2
+if residue > 0:
+    print('[', list[int((length) / 2)], ']')
+else:
+    print('[', list[int(length / 2) - 1], ',', list[int(length / 2)], ']')
+```  
+Initially the **longest_word** is set to null. Then length of each word in the list is calculated and if the new length is greater than the previous length, assign the word as the longest word. And iterate this process until the end of list.
+```
+# task 2
+longest_word = ''
+length = 0
+for word in list:
+    # print(word,',',len(word))
+    if len(word) > length:
+        length = len(word)
+        longest_word = word
+print('Longest word: ', longest_word)
+```
+Finally every word in the list is reversed using `word[::-1]` and later joined to form a sentence. 
+```
+#task 3
+reverse_list = []
+for word in list:
+    reverse_list.append(word[::-1])
+# Join the reversed word to form a sentence
+print(' '.join(word for word in reverse_list))
+```
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB1/screenshot/P2_1.JPG)
+
+The limitation of this program is that if there are two or more longest word with same length, it takes the first occurred word as the longest word.
+
+![]()
 
 **Problem - 3**
+
+
 
 **Problem - 4**
 
