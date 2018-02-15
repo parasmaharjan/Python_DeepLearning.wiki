@@ -31,6 +31,7 @@ random_integer = np.random.randint(20, size=15)
 ```
 
 `random.randint()` takes two argument. First is the range and the second is the size. The output is the ndarray of size 15 from range 0 to 20. First line in figure below shows the generated random integer.
+
 ![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P4_1.JPG)
 
 The random integer generated is repetitive, so to count the number of repetition we first make a unique entries of integer and its respective number of repetition. The NumPy module `numpy.unique()` does this with the input `ndarray` and the parameter `return_counts` set to `True`
