@@ -62,6 +62,7 @@ else:
 ![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P1_3.JPG)
 
 **Problem - 2**
+
 _With any given number n,  In any mobile , there is contact list. Create a list of contacts and then prompt the user to do the following: 
 a)Display contact by name 
 b)Display contact by number 
@@ -85,7 +86,7 @@ contact_1 = Contact('Paras', '9849xxxxxx', 'paras.maharjan@gmail.com')
 ```
 
 The program then prompts the user to enter the option:
-https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P2_1.JPG
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P2_1.JPG)
 
 If the user enter zero '0' it displays all the contact list.
 ```
@@ -145,6 +146,57 @@ display_all()
 
 
 **Problem - 3**
+
+_Airline Booking Reservation System_
+
+I have created five class `Person`, `Payment`, `Passenger`, `Employee` and `Flight`. Each class has its own constructor to initialize the value to the instances. 
+
+Here the class `Passenger` and `Employee` inherits the class `Person` and `Payment`. So, ever public member of super class is inherited to these classes. And the class `Flight` inherits the class `Passenger`.
+```
+class Passenger(Person, Payment):
+    ...
+class Flight(Passenger):
+    ...
+class Employee(Person, Payment):
+    ...
+```
+
+Class `Employee` has a private data member `self.__bonus = 0` that can only be accessed within that class.
+
+The first part of program creates the instances and uses the its method to get the value from class.
+```
+employee_info.append(Employee("Paras", '9849654321', 0, 1000, 0))
+employee_info.append(Employee("Sarap", '9849567890', 1, 2000, 1))
+
+flight_list.append(Flight('Sushma', '9860123456', 0, 300, 0, 'BOING123', 'Kathmandu', 'Kansas City'))
+flight_list.append(Flight('Amhsus', '9818987654', 1, 500, 1, 'BOING567', 'Kathmandu', 'Paris'))
+
+person = Person('Smith', '9847888999')
+print(person.get_person_info())
+
+payment = Payment(1, 100)
+print(payment.get_payment_info())
+
+passenger = Passenger('John', '9803012012', 0, 500, 1)
+print(passenger.get_person_info())
+print(passenger.get_payment_info())
+print(passenger.get_passenger_info())
+```
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P3_0.JPG)
+
+The user is then prompt to select different option to get, search and update the list.
+
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P3_1.JPG)
+
+The final outputs are shown below:
+
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P3_2.JPG)
+
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P3_3.JPG)
+
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P3_4.JPG)
+
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P3_5.JPG)
 
 
 **Problem - 4**
