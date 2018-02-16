@@ -86,6 +86,7 @@ contact_1 = Contact('Paras', '9849xxxxxx', 'paras.maharjan@gmail.com')
 ```
 
 The program then prompts the user to enter the option:
+
 ![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P2_1.JPG)
 
 If the user enter zero '0' it displays all the contact list.
