@@ -12,30 +12,31 @@ The main objective of this lab is to get familiar with
 
 **Problem - 1**
 
-_Consider a shop UMKC with dictionary of all book items with their prices. Write a program to find the books from the dictionary in the range given by user. _
+_Consider a shop UMKC with dictionary of all book items with their prices. Write a program to find the books from the dictionary in the range given by user._
 
 First we create an empty list `buy_book = []` in which the books within the price range is going to be added. We also need the dictionary of books with its corresponding cost.
 ```
-book_list = {'Python': 50, 'Web': 30, 'C': 20, 'Java': 40, 'Embedded': 200, 'Calculus': 50, 'Statistics': 25}
+book_list = {'Python': 50, 'Web': 30, 'C': 20, 'Java': 40, \
+             'Embedded': 200, 'Calculus': 50, 'Statistics': 25}
 ```
 
 The try-catch loop is used to handle the exceptions. The input is expected to be positive integer. So if the float or string data is provided, the program prompts the user to enter the integer value.
 ```
-    try:
-        min_price = int(input("Enter min price: "))
-        max_price = int(input("Enter max price: "))
-    except ValueError:
-        print("Only positive integer value allowed!")
-        exit()
+try:
+    min_price = int(input("Enter min price: "))
+    max_price = int(input("Enter max price: "))
+except ValueError:
+    print("Only positive integer value allowed!")
+    exit()
 ```
 
 ![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P1_1.JPG)
 
 Again if the input price is negative, it prompts user that the price is invalid.
 ```
-    if (min_price < 0) | (max_price < 0) | (max_price < min_price):
-        print("Invalid price range")
-        exit()
+if (min_price < 0) | (max_price < 0) | (max_price < min_price):
+    print("Invalid price range")
+    exit()
 ```
 
 ![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P1_2.JPG)
@@ -43,27 +44,105 @@ Again if the input price is negative, it prompts user that the price is invalid.
 Finally, the program iterates through all the book in the list to find the book within the price range.
 ```
 # Iterate through the items of dictionary
-    for book, price in book_list.items():
-        # Check if books in dictionary are in given range
-        if price in range(min_price, max_price+1):
-            # Append to list of book that can be bought
-            buy_book.append(book)
+for book, price in book_list.items():
+    # Check if books in dictionary are in given range
+    if price in range(min_price, max_price+1):
+        # Append to list of book that can be bought
+        buy_book.append(book)
 ```
-If no entry found the program informs the user about non findings else it displays the output within the price range.
+If no entry found the program informs the user about not finding any book else it displays the output within the price range.
 ```
-    if not buy_book:
-        print("No book found for price range ", min_price, "-", max_price)
-    else:
-        print("The list of book that you can buy for price range ", min_price, "-", max_price)
-        for i in buy_book:
-            print(i)
+if not buy_book:
+    print("No book found for price range ", min_price, "-", max_price)
+else:
+    print("The list of book that you can buy for price range ", min_price, "-", max_price)
+    for i in buy_book:
+        print(i)
 ```
 ![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P1_3.JPG)
 
-
-
-
 **Problem - 2**
+_With any given number n,  In any mobile , there is contact list. Create a list of contacts and then prompt the user to do the following: 
+a)Display contact by name 
+b)Display contact by number 
+c)Edit contact by name 
+d)Exit 
+Based on the above scenario, write a single program to perform the above the operations.Each time an operation is performed on the list, the contact list should be displayed._
+
+We first create a class of `Contact` and create the constructor to initialize the data members of each instances ``
+```
+class Contact:
+    def __init__(self, name, number, email):
+        self.name = name
+        self.number = number
+        self.email = email
+        contact_list.append([self, self.name, self.number])
+```
+```
+contact_1 = Contact('Paras', '9849xxxxxx', 'paras.maharjan@gmail.com')
+    contact_2 = Contact('Sushma', '9860xxxxxx', 'sushma.maharjan@gmail.com')
+    contact_3 = Contact('Sarap', '9861xxxxxx', 'sarap.maharjan@gmail.com')
+```
+
+The program then prompts the user to enter the option:
+https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P2_1.JPG
+
+If the user enter zero '0' it displays all the contact list.
+```
+for contact in contact_list:
+    print(contact[0].display_name(), '\t', contact[0].display_number(), '\t', contact[0].display_email())
+```
+
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P2_2.JPG) 
+
+if the user enter one '1' the program do search by name.
+```
+def display_by_name(search_name):
+    for contact in contact_list:
+        # print(contact)
+        if contact[1] == search_name:
+            print('')
+            print('Name: ', contact[0].display_name())
+            print('Number: ', contact[0].display_number())
+            print('Email: ', contact[0].display_email())
+            break
+```
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P2_3.JPG) 
+
+Similarly for input of two '2' the program do search by number.
+```
+def display_by_number(search_number):
+    for contact in contact_list:
+        # print(contact)
+        if contact[2] == search_number:
+            print('')
+            print('Name: ', contact[0].display_name())
+            print('Number: ', contact[0].display_number())
+            print('Email: ', contact[0].display_email())
+            break
+```
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P2_4.JPG)
+
+Finally for the option 3 the user can edit the contact. If the name and number is already exist the program informs the user about the issue.
+```
+for contact in contact_list:
+    if (new_name in contact) | (new_number in contact):
+        print('')
+        print("Name or Number already exist")
+        break
+```
+
+Else the list is updated and the whole contact list is displayed again.
+```
+for idx, contact in enumerate(contact_list):
+    if contact[1] == old_name:
+        contact[0].update(new_name, new_number, new_email)
+        contact_list[idx][1] = new_name
+        contact_list[idx][2] = new_number
+display_all()
+```
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P2_5.JPG)
+
 
 **Problem - 3**
 
