@@ -10,6 +10,62 @@ The main objective of this lab is to get familiar with
 
 ### Problem sets
 
+**Problem - 1**
+
+_Consider a shop UMKC with dictionary of all book items with their prices. Write a program to find the books from the dictionary in the range given by user. _
+
+First we create an empty list `buy_book = []` in which the books within the price range is going to be added. We also need the dictionary of books with its corresponding cost.
+```
+book_list = {'Python': 50, 'Web': 30, 'C': 20, 'Java': 40, 'Embedded': 200, 'Calculus': 50, 'Statistics': 25}
+```
+
+The try-catch loop is used to handle the exceptions. The input is expected to be positive integer. So if the float or string data is provided, the program prompts the user to enter the integer value.
+```
+    try:
+        min_price = int(input("Enter min price: "))
+        max_price = int(input("Enter max price: "))
+    except ValueError:
+        print("Only positive integer value allowed!")
+        exit()
+```
+
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P1_1.JPG)
+
+Again if the input price is negative, it prompts user that the price is invalid.
+```
+    if (min_price < 0) | (max_price < 0) | (max_price < min_price):
+        print("Invalid price range")
+        exit()
+```
+
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P1_2.JPG)
+
+Finally, the program iterates through all the book in the list to find the book within the price range.
+```
+# Iterate through the items of dictionary
+    for book, price in book_list.items():
+        # Check if books in dictionary are in given range
+        if price in range(min_price, max_price+1):
+            # Append to list of book that can be bought
+            buy_book.append(book)
+```
+If no entry found the program informs the user about non findings else it displays the output within the price range.
+```
+    if not buy_book:
+        print("No book found for price range ", min_price, "-", max_price)
+    else:
+        print("The list of book that you can buy for price range ", min_price, "-", max_price)
+        for i in buy_book:
+            print(i)
+```
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB2/screenshot/P1_3.JPG)
+
+
+
+
+**Problem - 2**
+
+**Problem - 3**
 
 
 **Problem - 4**
