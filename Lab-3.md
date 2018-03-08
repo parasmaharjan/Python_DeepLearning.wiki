@@ -4,10 +4,10 @@ Paras Maharjan
 
 ### Objective
 The main objective of this lab is to get familiar with
-•	Prediction using Linear Discriminant Analysis
-•	Implementation of Support Vector Machine
-•	Text summarization using nltk
-•	Accuracy of KNN for different values of K
+* Prediction using Linear Discriminant Analysis
+* Implementation of Support Vector Machine
+* Text summarization using nltk
+* Accuracy of KNN for different values of K
 
 ### Problem sets
 
@@ -102,7 +102,7 @@ print(metrics.confusion_matrix(y_test, rbf_labels))
 print(metrics.classification_report(y_test, linear_labels))
 ```
  
-Output:
+**Output:**
 
 ![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB3/screenshot/P2_1.JPG)
 
@@ -221,13 +221,17 @@ plt.show()
 
 **Output:**
 
-![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB3/screenshot/P4_1.JPG)
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB3/screenshot/P4_1.png)
  	 
-![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB3/screenshot/P4_2.JPG)
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/LAB3/screenshot/P4_2.png)
 
 The above program computes the K-Nearest Neighbor for K = 5 and 50. The plot shown above clearly displays that for lesser value of K, though it tries to accommodate every possible data to the respective class the classification is not properly distributed and is can see the effect of noise. While for higher value of K, the distribution is lot uniform and there is less noise from data.   
 
 **Reference**
+
 All the style guide is adopted from the PEP-8: [https://www.python.org/dev/peps/pep-0008/](https://www.python.org/dev/peps/pep-0008/)
+
 Install scikit learn:  [http://scikit-learn.org/stable/install.html](http://scikit-learn.org/stable/install.html)
+
 Fisher iris dataset: [http://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html](http://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html)
+
