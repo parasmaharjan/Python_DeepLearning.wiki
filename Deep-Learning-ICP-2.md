@@ -159,4 +159,4 @@ In TF session for training we use two input to predict output.
  
 ### Conclusion
 
-Since we are using simple linear regression model and simple loss function the accuracy is not very good. It is found that using the inbuilt logistic regression model like softmax model and entropy function as loss function the system performs better than the current version.
+Since we are using simple linear regression model and simple loss function the accuracy is not very good. It is found that the output for multiple input variable has better performance. Also greater the itteration and slower the gradient decent step better the results.
