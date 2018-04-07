@@ -156,7 +156,17 @@ In TF session for training we use two input to predict output.
             _, l = sess.run([optimizer, loss], feed_dict={X1: x1, X2: x2, Y: y})
             total_loss += l
 ```
- 
+
+### Tensorboard Graph
+
+**Graph for Problem 1**
+
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/DL_ICP2/ICP2-2a-graph.png)
+
+**Graph for Problem 2**
+
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/DL_ICP2/ICP2-2b-graph.png)
+
 ### Conclusion
 
 Since we are using simple linear regression model and simple loss function the accuracy is not very good. It is found that the output for multiple input variable has better performance. Also greater the itteration and slower the gradient decent step better the results.
