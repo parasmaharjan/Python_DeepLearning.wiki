@@ -108,6 +108,14 @@ Similar to CartPole game we changed our environment to MountainCar and observer 
 env = gym.make('CartPole-v1')
 ```
 
+**Output**
+
+![](https://github.com/parasmaharjan/Python_DeepLearning/blob/master/DL_ICP7/Screenshot/DL_ICP7-3.JPG)
+
+Figure3: Score for MountainCar-v0
+
 ### Conclusion
 
 From above result we observed that with DQN the score is significantly increasing and hence making our model stable. But without DQN the model finds hard to increase the score hence the model is not playing the game well. 
+
+For MountainCar the scores are not changing but the error is decreasing for each iteration and system is performing well.
